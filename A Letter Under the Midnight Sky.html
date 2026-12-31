@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>A Letter Under the Midnight Sky</title>
+<meta name="claude:search" content="Surat ucapan Tahun Baru 2027 bernuansa langit malam biru dengan bintang, bulan, awan, dan kembang api. Pembaca membuka amplop, membaca surat, lalu mengetuk tiga bintang harapan. Ada tautan ke lagu pilihan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--navy:#080f2d;--biru:#173d78;--pastel:#8fcbff;--es:#e4f1ff}
+*{box-sizing:inherit;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--navy)}
+body{min-height:100vh;font:400 16px/1.75 Poppins,system-ui,sans-serif;color:var(--es);background:linear-gradient(var(--navy) 35%,var(--biru)) fixed;display:grid;place-items:center;padding:32px 18px 80px}
+canvas,.awan{position:fixed;pointer-events:none}
+canvas{inset:0;width:100%;height:100%}
+.awan{width:260px;height:60px;border-radius:50%;background:var(--pastel);opacity:.16;filter:blur(22px);left:-280px;bottom:14%;animation:geser 45s linear infinite}
+.awan+.awan{bottom:70%;animation-duration:70s;animation-delay:-30s}
+@keyframes geser{to{transform:translateX(calc(100vw + 560px))}}
+.bulan{position:fixed;top:40px;right:28px;width:54px;height:54px;border-radius:50%;box-shadow:-13px 9px 0 var(--es);rotate:-10deg;opacity:.9}
+main{position:relative;width:min(100%,500px);text-align:center}
+section{display:none}section.aktif{display:block;animation:muncul 1s ease}
+@keyframes muncul{from{opacity:0;translate:0 12px}}
+h1,h2{font-family:Caveat,cursive;line-height:1.15;text-shadow:0 0 22px #8fcbff99}
+h1{font-size:clamp(2.6rem,11vw,3.8rem);margin-bottom:14px}h2{font-size:2.4rem;margin-bottom:14px}
+button{font:600 .95rem Poppins,sans-serif;cursor:pointer;border:0;border-radius:99px;padding:13px 24px;background:var(--pastel);color:var(--navy);margin-top:24px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#amplop{display:block;position:relative;width:min(280px,82%);aspect-ratio:3/2;margin:80px auto 20px;padding:0;border-radius:10px;background:#b9deff;perspective:600px;box-shadow:0 0 50px #8fcbff66}
+#amplop i{position:absolute;inset:0;font-style:normal}
+.tutup{background:var(--pastel);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s;z-index:2}
+.kertas{inset:10px 18px!important;background:var(--es);border-radius:6px;transition:translate .8s .6s;z-index:1}
+.saku{background:#a9d6ff;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;border-radius:10px;color:var(--biru);font-size:2rem!important;display:grid;place-items:end center;padding-bottom:18px}
+#amplop.buka .tutup{transform:rotateX(180deg);z-index:0}
+#amplop.buka .kertas{translate:0 -65px}
+.surat{background:var(--es);color:var(--navy);text-align:left;font:500 1.4rem/1.45 Caveat,cursive;padding:30px 24px;border-radius:14px;box-shadow:0 20px 50px #0007}
+.surat p{margin-bottom:16px}.surat h2{text-shadow:none;color:var(--biru)}
+.harapan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.harapan button{background:none;color:var(--es);padding:8px 0;margin-top:8px;font-weight:400;font-size:.8rem}
+.harapan b{display:block;font-size:2.8rem;filter:drop-shadow(0 0 12px var(--pastel))}
+#pesan{min-height:4em;margin-top:18px;font:700 1.6rem/1.3 Caveat,cursive}
+#musik{font-weight:600;text-decoration:none;border-radius:99px;background:var(--pastel);color:var(--navy);position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:8px 16px;font-size:.8rem;margin:0}
+@media(prefers-reduced-motion:reduce){section.aktif,.awan{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="langit"></canvas><div class="awan"></div><div class="awan"></div><div class="bulan"></div>
+<main>
+<section class="aktif">
+  <h1>A new year,<br>a new chapter.</h1>
+  <p>Before this year begins, there’s a little message for you. ✨</p>
+  <button data-ke="1">Open your little surprise ♡</button>
+</section>
+<section>
+  <h1>Happy New Year 2027!</h1>
+  <p>Semoga tahun yang baru membawa lebih banyak kebahagiaan, cerita indah, dan alasan untuk kamu tersenyum.</p>
+  <button data-ke="2">Ada surat buat kamu 💌</button>
+</section>
+<section>
+  <h2>A letter for you</h2>
+  <p>Ketuk amplopnya.</p>
+  <button id="amplop" aria-label="Buka amplop"><i class="kertas"></i><i class="tutup"></i><i class="saku">★</i></button>
+</section>
+<section>
+  <article class="surat">
+<h2>happy new year pretty girl!</h2>
+<p>haiii, aku cuman mau ngucapin makasih sama kamu, makasih udah hadir di cerita aku, banyak hal baik yang aku dapetin dari kamu, banyak moment moment yang aku kira gabakal kejadian, banyak hal yang bikin aku senyum seharian, makasih buat beberapa bulan terakhir di tahun ini, makasih kamu masih mau ngerespon aku dengan baik, tetep sabar ngadepin aku yang kadang bikin semuanya jadi kacau.</p>
+<p>maaf juga kalo selama ini banyak hal atau sikap aku yang bikin kamu badmood, bikin kesabaran kamu kekuras, bikin kamu emosi, bikin kamu ilfeel, bikin kamu ga suka, ataupun bikin kamu benci, banyak kesalahan yang aku buat, sekali lagi seribu maaf buat kamu</p>
+<p>buat kamu, queensha ilmira meisara<br>semangat buat tahun ini, semoga di tahun ini banyak hal baik yang nemenin kamu sampe tahun tahun yang akan datang, banyak hal baik yang bikin kamu senyum, happy, kurangi beban fikiran kamu, mikirin something boleh, tapi jangan berlebihan okey? kurangin insecurenya, jadi diri kamu sendiri, jangan jadi orang lain, aku harap tahun ini menjadi tahun terbaik buat kamu, sampai tahun tahun kedepannya, semoga di tahun ini, kamu jadi versi terbaik dirimu</p>
+<p>kalo suatu hari kamu berada di titik paling lemah diri kamu, jangan nyiksa diri sendiri, inget diri kamu, jaga kesehatan kamu, jaga hal baik, tumbuh lebih baik, cantik.</p>
+<p>sekali lagi, makasih buat semuanya, maaf atas kelakuan aku, semangat buat kamu, cantik, semoga harapan kamu tahun ini, tujuan kamu ini, bisa tercapai, meski jalannya ga mulus, kamu harus tetep semangat</p>
+<p>happy new year queen! semoga tahun ini lebih banyak alasan kamu bahagia. 🫶🏻</p>
+  </article>
+  <button data-ke="4">Little wishes ✨</button>
+</section>
+<section>
+  <h2>Little wishes</h2>
+  <div class="harapan">
+    <button data-pesan="Semoga kamu lebih sering bahagia."><b>⭐</b>For your happiness</button>
+    <button data-pesan="Semoga kamu lebih percaya sama diri sendiri."><b>🌙</b>For your confidence</button>
+    <button data-pesan="Semoga langkah kamu ke depannya selalu dimudahkan."><b>💙</b>For your future</button>
+  </div>
+  <p id="pesan" aria-live="polite"></p>
+  <h2>May this year be kinder to you. ✨</h2>
+  <button data-ke="0">Baca dari awal</button>
+</section>
+</main>
+<a id="musik" href="https://www.youtube.com/results?search_query=LANY+you%21+official" target="_blank" rel="noopener">♪ Putar “you!” – LANY</a>
+<script>
+const $ = s => document.querySelector(s), semua = s => document.querySelectorAll(s);
+const halaman = semua("section");
+let kini = 0;
+function buka(n){ halaman[kini].classList.remove("aktif"); kini = n; halaman[n].classList.add("aktif"); scrollTo(0,0);
+  $("#amplop").classList.remove("buka"); pesta(n === 1 ? 14 : 2); }
+semua("[data-ke]").forEach(b => b.onclick = () => { buka(+b.dataset.ke); });
+$("#amplop").onclick = e => { const a = e.currentTarget; if(a.classList.contains("buka")) return;
+  a.classList.add("buka"); pesta(3); setTimeout(() => { if(kini === 2) buka(3); }, 1900); };
+semua("[data-pesan]").forEach(b => b.onclick = () => { $("#pesan").textContent = b.dataset.pesan; pesta(1); });
+
+const c = $("#langit"), x = c.getContext("2d"), tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let w, h, bintang = [], api = [];
+function ukur(){ w = c.width = innerWidth; h = c.height = innerHeight;
+  bintang = Array.from({length:140}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.5+.3, f:Math.random()*6})); }
+function ledak(){ if(tenang) return;
+  const px = w*(.12+Math.random()*.76), py = h*(.08+Math.random()*.35), warna = ["#8fcbff","#e4f1ff","#b7a8ff","#ffe3a3"][Math.random()*4|0];
+  for(let k=0;k<60;k++){ const a = k/60*Math.PI*2, v = 1+Math.random()*2.8;
+    api.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,u:1,warna}); } }
+function pesta(n){ for(let k=0;k<n;k++) setTimeout(ledak, k*380); }
+function gambar(t){
+  x.clearRect(0,0,w,h); x.fillStyle = "#e4f1ff";
+  bintang.forEach(s => { x.globalAlpha = tenang ? .8 : .55+.45*Math.sin(t/1100+s.f); x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); });
+  api = api.filter(p => p.u > 0);
+  api.forEach(p => { p.x += p.vx; p.y += p.vy; p.vx *= .98; p.vy = p.vy*.98+.03; p.u -= .013;
+    x.globalAlpha = Math.max(p.u,0); x.strokeStyle = p.warna; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(p.x-p.vx*3,p.y-p.vy*3); x.stroke(); });
+  requestAnimationFrame(gambar);
+}
+addEventListener("resize", ukur); ukur(); requestAnimationFrame(gambar);
+setInterval(() => { if(!document.hidden && kini !== 3) ledak(); }, 3500);
+</script>
+</body>
+</html>
